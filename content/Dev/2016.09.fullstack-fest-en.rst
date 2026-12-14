@@ -28,7 +28,7 @@ Former *RubyCon* and *FutureJS* events were merged into one *fullstack* event, 2
 
 I must congratulate the organizers for the choice of speakers and topics. It's a huge challenge to captivate 500 persons during 5 days, and they did really well! And also a big up for the impressive performance of the captioners!
 
-.. image:: {filename}/images/fullstackfest-venue.jpg
+.. image:: {static}/images/fullstackfest-venue.jpg
     :alt: CC-BY @fullstackfest
     :align: center
 
@@ -48,7 +48,7 @@ Trends
 * Virtual reality
 * Physical Web
 
-.. image:: {filename}/images/fullstackfest-trends.jpg
+.. image:: {static}/images/fullstackfest-trends.jpg
     :alt: CC-BY @fullstackfest
     :align: center
 
@@ -88,7 +88,7 @@ One sentence summaries
 
 - Some insights about recommendation engines and machine learning techniques — `Brian Sam-Bodden <https://www.youtube.com/watch?v=SRnM_P_ygqI&index=17&list=PLe9psSNJBf76DOOKMkDpyo_A5PfZk7JWc>`_, Integrallis
 
-.. image:: {filename}/images/fullstackfest-talks.jpg
+.. image:: {static}/images/fullstackfest-talks.jpg
     :alt: CC-BY @fullstackfest
     :align: center
 
@@ -136,7 +136,7 @@ Both frontend and backend talks seem to agree on the fact that REST has strong l
 
 Google and Microsoft are following Amazon and its `Lambda <https://aws.amazon.com/lambda/details/>`_ to provide a platform of nanoservices for which you don't pay when idle, and that scale on trafic peaks. A whole app can be decomposed into functions and designed using internal events. Orchestration of those tiny pieces of code is another story (*for a CRUD endpoint, each verb is bound to a function*), but `Serverless <http://blog.serverless.com/defining-serverless/>`_ wants to tackle that.
 
-.. image:: {filename}/images/fullstackfest-vr.jpg
+.. image:: {static}/images/fullstackfest-vr.jpg
     :alt: CC-BY @fullstackfest
     :align: center
 
@@ -158,7 +158,7 @@ Personal feedback
 
 I never attended a conference that was so close to my flat! 3min walking! It was kind of weird to meet so many prestigious IT talents in my neighbourhood! ...and so many floppy disks :)
 
-.. image:: {filename}/images/fullstackfest-floppy.jpg
+.. image:: {static}/images/fullstackfest-floppy.jpg
     :alt: CC-BY @fullstackfest
     :align: center
 
@@ -172,7 +172,7 @@ Also, I had the opportunity to meet Luca and Anthony from the Kuzzle team! We ha
 
 Last, but not least, I would like to thank Pusher.com for organizing a hack contest using their API! They had a physical button in their booth, and I made a kind-of video booth that records the webcam when the button is pressed. I could not have won this BB8 droid without `Soledad's insights on MozillaHacks <https://hacks.mozilla.org/2016/04/record-almost-everything-in-the-browser-with-mediarecorder/>`_, and I thank her again :)
 
-.. image:: {filename}/images/fullstackfest-contest.jpg
+.. image:: {static}/images/fullstackfest-contest.jpg
     :alt: Me holding the prize proudly!
     :align: center
 
