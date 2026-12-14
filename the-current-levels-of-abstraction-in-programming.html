@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <title>The Current Levels of Abstraction in Programming - Mathieu Leplatre</title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="https://blog.mathieu-leplatre.info/theme/css/main.css" type="text/css" />
+        <link href="https://blog.mathieu-leplatre.info/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="Mathieu Leplatre ATOM Feed" />
+</head>
+<body>
+        <section id="links">
+            <li>
+                <a class="" href="https://blog.mathieu-leplatre.info/" id="site-title">Blog</a>
+            </li>
+                <li><a class="" href="https://blog.mathieu-leplatre.info/pages/about.html">About</a></li>
+        </section>
+<header>
+    <h1>The Current Levels of Abstraction in Programming</h1>
+<time datetime="2026-12-14T00:00:00+01:00">Mon 14 December 2026</time></header>
+<article>
+    <p>These days, a lot of code is not written by humans anymore. We describe what we want in plain English, and an LLM produces a program for us. It feels like magic, but it is just one more layer on top of a long stack of abstractions that we have been piling up for decades.</p>
+<p>I thought it would be fun to take a tiny example, and peel it layer by layer, from the sentence typed by the human down to the bytes that the CPU actually executes.</p>
+<div class="section" id="level-4-the-prompt">
+<h2>Level 4: The Prompt</h2>
+<p>This is what the human types to its LLM:</p>
+<div class="highlight"><pre><span></span>Write a Rust function that computes the greatest common divisor
+of two unsigned integers. Keep it simple, no recursion.
+</pre></div>
+<p>That's it. No types, no memory, no registers. Just an intent, expressed in natural language, with all its ambiguity. <em>What size of integers? What if both are zero?</em> The LLM will fill the gaps with sensible defaults, and we will (hopefully) review the result.</p>
+<p>It is probably the highest level of abstraction we've ever had. And also the least precise one: the same prompt can give a different program every time.</p>
+<img alt="Miracle knob" class="align-center" src="https://blog.mathieu-leplatre.info/images/level-abstraction-1.jpg" />
+</div>
+<div class="section" id="level-3-the-rust-program">
+<h2>Level 3: The Rust Program</h2>
+<p>And this is what the LLM came up with:</p>
+<div class="highlight"><pre><span></span><span class="sd">/// Returns the greatest common divisor of two numbers.</span>
+<span class="cp">#[no_mangle]</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">gcd</span><span class="p">(</span><span class="k">mut</span><span class="w"> </span><span class="n">a</span><span class="p">:</span><span class="w"> </span><span class="kt">u64</span><span class="p">,</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="kt">u64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">remainder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="w">        </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="w">        </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remainder</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">a</span>
+<span class="p">}</span>
+</pre></div>
+<p>The good old <a class="reference external" href="https://en.wikipedia.org/wiki/Euclidean_algorithm">Euclid's algorithm</a>, more than 2000 years old 🏛️</p>
+<p>Here, things become precise. The integers are 64 bits and unsigned (<tt class="docutils literal">u64</tt>), the function takes two values and returns one, and the loop stops when <tt class="docutils literal">b</tt> reaches zero. There is exactly one possible interpretation of this code.</p>
+<p>Yet, it is still very abstract: we have named variables, a <tt class="docutils literal">while</tt> loop, a <tt class="docutils literal">%</tt> operator... and the same source code can run on my Mac, on a Linux server, or on a Raspberry Pi.</p>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">The <tt class="docutils literal">#[no_mangle]</tt> attribute is only there to keep the symbol name readable (<tt class="docutils literal">gcd</tt>) in the compiled output. Otherwise the compiler would give it a funny unique name like <tt class="docutils literal"><span class="pre">_ZN3lib3gcd17h2b3f...E</span></tt>.</p>
+</div>
+<img alt="Punch card loader" class="align-center" src="https://blog.mathieu-leplatre.info/images/level-abstraction-2.jpg" />
+</div>
+<div class="section" id="level-2-assembly">
+<h2>Level 2: Assembly</h2>
+<p>Let's ask the compiler to stop half-way and show us the assembly it generates. I'm on a Mac with an Apple Silicon chip, so the target architecture is ARM64 (<em>aarch64</em>):</p>
+<div class="highlight"><pre><span></span>rustc<span class="w"> </span>-O<span class="w"> </span>--crate-type<span class="o">=</span>cdylib<span class="w"> </span>--emit<span class="o">=</span>asm<span class="w"> </span>lib.rs
+</pre></div>
+<p>Which gives (I stripped the boring directives):</p>
+<div class="highlight"><pre><span></span>_gcd:
+    cbz     x1, LBB0_2        ; if b == 0, jump to the end
+LBB0_1:
+    udiv    x8, x0, x1        ; x8 = a / b
+    msub    x8, x8, x1, x0    ; x8 = a - (x8 * b), ie. the remainder
+    mov     x0, x1            ; a = b
+    mov     x1, x8            ; b = remainder
+    cbnz    x8, LBB0_1        ; if remainder != 0, loop again
+LBB0_2:
+    ret                       ; return a (in x0)
+</pre></div>
+<p>Seven instructions! This is very close to what the CPU understands.</p>
+<p>Variables are gone. Instead, we manipulate <em>registers</em>: tiny slots of memory inside the processor. By convention, the first two arguments of the function arrive in <tt class="docutils literal">x0</tt> and <tt class="docutils literal">x1</tt>, and the return value is whatever remains in <tt class="docutils literal">x0</tt> when we reach <tt class="docutils literal">ret</tt>.</p>
+<p>The <tt class="docutils literal">while</tt> loop is gone too. It became a label (<tt class="docutils literal">LBB0_1</tt>) and conditional jumps: <tt class="docutils literal">cbz</tt> means <em>Compare and Branch if Zero</em>, and <tt class="docutils literal">cbnz</tt> <em>Compare and Branch if Not Zero</em>.</p>
+<p>And interestingly, the <tt class="docutils literal">%</tt> operator is gone. ARM64 has no instruction to compute a remainder, so the compiler divides first (<tt class="docutils literal">udiv</tt>), and then uses <tt class="docutils literal">msub</tt> (<em>Multiply and Subtract</em>) to compute <tt class="docutils literal">a - (a / b) * b</tt>. Clever.</p>
+<p>Note that this code is not portable anymore. On an Intel machine, it would look completely different (<tt class="docutils literal">div</tt>, <tt class="docutils literal">test</tt>, <tt class="docutils literal">jne</tt>...).</p>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">Compilers are good at this. For fun, I also tried <tt class="docutils literal"><span class="pre">(1..=n).sum()</span></tt> to add all numbers from 1 to n. The generated assembly has no loop at all: LLVM recognized the pattern and replaced it with the formula <tt class="docutils literal">n × (n + 1) / 2</tt> that young Gauss allegedly found at school. Don't try to outsmart your compiler 😉</p>
+</div>
+<img alt="Red line means low on punch" class="align-center" src="https://blog.mathieu-leplatre.info/images/level-abstraction-3.jpg" />
+</div>
+<div class="section" id="level-1-machine-code">
+<h2>Level 1: Machine Code</h2>
+<p>The assembler then translates each of these instructions into a number. On ARM64, every instruction is exactly 32 bits (4 bytes) long, which makes things quite neat.</p>
+<p>We can see them side by side with <tt class="docutils literal">objdump</tt>:</p>
+<div class="highlight"><pre><span></span>rustc<span class="w"> </span>-O<span class="w"> </span>--crate-type<span class="o">=</span>cdylib<span class="w"> </span>--emit<span class="o">=</span>obj<span class="w"> </span>lib.rs<span class="w"> </span>-o<span class="w"> </span>lib.o
+objdump<span class="w"> </span>-d<span class="w"> </span>lib.o
+</pre></div>
+<div class="highlight"><pre><span></span>0000000000000000 &lt;_gcd&gt;:
+       0: b40000c1      cbz     x1, 0x18
+       4: 9ac10808      udiv    x8, x0, x1
+       8: 9b018108      msub    x8, x8, x1, x0
+       c: aa0103e0      mov     x0, x1
+      10: aa0803e1      mov     x1, x8
+      14: b5ffff88      cbnz    x8, 0x4
+      18: d65f03c0      ret
+</pre></div>
+<p>The labels have been replaced by actual offsets: <tt class="docutils literal">cbz</tt> jumps to the byte <tt class="docutils literal">0x18</tt> (the <tt class="docutils literal">ret</tt>), and <tt class="docutils literal">cbnz</tt> jumps back to the byte <tt class="docutils literal">0x4</tt> (the <tt class="docutils literal">udiv</tt>).</p>
+<p>Now, if we look at the raw bytes in the file, at the position where the code section starts:</p>
+<div class="highlight"><pre><span></span>xxd<span class="w"> </span>-s<span class="w"> </span><span class="m">392</span><span class="w"> </span>-l<span class="w"> </span><span class="m">28</span><span class="w"> </span>lib.o
+</pre></div>
+<div class="highlight"><pre><span></span>00000188: c100 00b4 0808 c19a 0881 019b e003 01aa  ................
+00000198: e103 08aa 88ff ffb5 c003 5fd6            .........._.
+</pre></div>
+<p>Wait, <tt class="docutils literal">b40000c1</tt> became <tt class="docutils literal">c1 00 00 b4</tt>? Yes! ARM64 is <em>little-endian</em>: the least significant byte of each instruction is stored first. Fun, isn't it?</p>
+<p>These 28 bytes are the whole function. This is what the processor fetches from memory and executes.</p>
+<img alt="Punch card" class="align-center" src="https://blog.mathieu-leplatre.info/images/level-abstraction-4.jpg" />
+</div>
+<div class="section" id="level-0-binary">
+<h2>Level 0: Binary</h2>
+<p>Hexadecimal is still a convenience for humans, though. At the very bottom, there are only zeros and ones:</p>
+<div class="highlight"><pre><span></span>xxd<span class="w"> </span>-b<span class="w"> </span>-c<span class="w"> </span><span class="m">4</span><span class="w"> </span>-s<span class="w"> </span><span class="m">392</span><span class="w"> </span>-l<span class="w"> </span><span class="m">28</span><span class="w"> </span>lib.o
+</pre></div>
+<div class="highlight"><pre><span></span>11000001 00000000 00000000 10110100
+00001000 00001000 11000001 10011010
+00001000 10000001 00000001 10011011
+11100000 00000011 00000001 10101010
+11100001 00000011 00001000 10101010
+10001000 11111111 11111111 10110101
+11000000 00000011 01011111 11010110
+</pre></div>
+<p>Those 224 bits are Euclid's algorithm, as understood by my laptop.</p>
+<p>It may look like noise, but there is a structure in there. Let's take the <tt class="docutils literal">udiv x8, x0, x1</tt> instruction (<tt class="docutils literal">0x9ac10808</tt>), and write its bits in the natural order:</p>
+<div class="highlight"><pre><span></span>1  0 0 11010110  00001  000010  00000  01000
+│  │ │ │         │      │       │      │
+│  │ │ │         │      │       │      └─ Rd: destination register = 8  (x8)
+│  │ │ │         │      │       └──────── Rn: dividend register    = 0  (x0)
+│  │ │ │         │      └──────────────── opcode: 000010 = unsigned division
+│  │ │ │         └─────────────────────── Rm: divisor register     = 1  (x1)
+│  │ │ └───────────────────────────────── &quot;data processing, 2 sources&quot; family
+└──┴─┴─────────────────────────────────── sf=1: 64 bits operation (vs. w registers)
+</pre></div>
+<p>Every bit has a meaning, and the transistors of the CPU are literally wired to decode these fields and route the values of registers <tt class="docutils literal">x0</tt> and <tt class="docutils literal">x1</tt> into the division unit, then store the result into <tt class="docutils literal">x8</tt>.</p>
+<p>Below this, it's not software anymore: it's electrons and physics ⚡</p>
+<img alt="Punch card" class="align-center" src="https://blog.mathieu-leplatre.info/images/level-abstraction-5.jpg" />
+</div>
+<div class="section" id="standing-on-the-shoulders-of-giants">
+<h2>Standing on the Shoulders of Giants</h2>
+<p>Let's look back at the whole journey:</p>
+<ul class="simple">
+<li><strong>Prompt</strong>: 2 sentences, in English, ambiguous, portable to any language</li>
+<li><strong>Rust</strong>: 9 lines, precise, portable to any platform</li>
+<li><strong>Assembly</strong>: 7 instructions, specific to ARM64</li>
+<li><strong>Machine code</strong>: 28 bytes</li>
+<li><strong>Binary</strong>: 224 bits</li>
+</ul>
+<p>Each level hides the complexity of the one below, and each was invented to save us from writing the next one by hand. Not so long ago, people were writing assembly, and before that, toggling switches on panels to enter bits directly into memory. Compilers were (already) accused of producing slow code and making programmers lazy.</p>
+<p>LLMs are the latest layer of this stack. But there is a big difference: all the levels below are <em>deterministic</em>. The same Rust code will always give the same assembly with the same compiler. The prompt, on the other hand, may give a different program every time, and sometimes a wrong one.</p>
+<p>This is why I believe it remains important to understand the level right below the one we work with. Not necessarily to write it, but at least to read it, review it, and know when something smells fishy. Exactly like a good developer doesn't write assembly every day, but knows roughly what happens under the hood.</p>
+<hr class="docutils" />
+<p><em>If you want to try this at home, the</em> <a class="reference external" href="https://godbolt.org/">Compiler Explorer</a> <em>is a fantastic tool to see the assembly generated by many compilers and languages, directly in your browser.</em></p>
+<hr class="docutils" />
+<p>Photos by <a class="reference external" href="https://www.flickr.com/photos/mwichary/">Marcin Wichary, California</a>, under CC-BY-NC license.</p>
+</div>
+<div class="section" id="post-scriptum">
+<h2>Post-Scriptum</h2>
+<p>This blog post was an experiment. It is the unedited text generated in 1m50s by this exact prompt given to Claude Code v2.1.346 with Opus 5.5:</p>
+<div class="highlight"><pre><span></span>Write a new blog post, following the same format and english writing style
+as the other articles, that will illustrate the levels of abstraction in
+programming. First, the prompt that the human gives to its LLM, then the
+Rust program that it created, then assembly code, then binary/hexadecimal.
+</pre></div>
+<p>If you enjoyed reading it, and now hate it, or hate me because I didn't tell you beforehand, I'm sorry, and I understand your frustration.</p>
+<p>I thought of writing this article several weeks ago, after a conversation with a friend on how the invention of the first high-level programming language, Fortran, in the 1950s, was facing similar resistance among low-level programmers.</p>
+<p>The result is insanely good compared to the little amount of direction that I gave in the prompt. I only added the illustrations.</p>
+<p>I find that its content and how this article was born ilustrates very well what is going on in our profession, and society in general.
+The final reflection that it added on its own initiative is a good start for another (human written) article that I'll publish shortly.</p>
+</div>
+
+	<p>
+        <a href="https://blog.mathieu-leplatre.info/tag/rust.html">#rust</a>,         <a href="https://blog.mathieu-leplatre.info/tag/methodology.html">#methodology</a>	  - Posted in the <a href="https://blog.mathieu-leplatre.info/category/dev.html">Dev</a> category
+	</p>
+  <hr>
+  <div id="disqus_thread"></div>
+  <script>
+    var disqus_config = function() {
+      this.page.url = 'https://blog.mathieu-leplatre.info/the-current-levels-of-abstraction-in-programming.html';
+      this.page.identifier = 'the-current-levels-of-abstraction-in-programming';
+    };
+    (function() {
+      var d = document;
+      var s = d.createElement('script');
+      s.src = '//mathieuleplatre.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  <noscript class="text-muted">
+    Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments powered by Disqus.</a>
+  </noscript>
+</article>
+
+        <footer>
+            <p>
+                © Copyright 2020 by Mathieu Leplatre. <a href="http://mathieu.agopian.info/mnmlist/theme.html">mnmlist Theme</a>
+            </p>
+            <p>Content licensed under the Creative Commons attribution-noncommercial-sharealike License. </p>
+        </footer>
+</body>
+</html>
