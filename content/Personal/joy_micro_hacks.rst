@@ -36,6 +36,7 @@ But if I look back, I realize that having invested so much personal time to grow
 I am too easily absorbed by software ideas and plans. I quickly feel accountable for things that should remain hobbies. Consequently, I sometimes end up neglecting my own needs.
 
 .. figure:: /images/microhacks-smeagol.jpg
+    :alt: Sméagol greedily biting the ring
     :align: center
     :width: 70%
 
@@ -58,6 +59,7 @@ In my case, there are many tasks that are natural and painless at work, but that
 Also, like Ben stated in his conf, starting and finding time is hard. From a simple concept, I easily get lost in plans and features ideas, while riding my bike or under the shower. Then, I tell myself «*this project will absorb all my evenings for the next 6 months, ...naaa careful, forget it...*».
 
 .. figure:: /images/microhacks-lifetime.png
+    :alt: Timeline of a microhack: a short planning phase, then coding until the finish
     :align: center
 
     Lifetime of a microhack (right)
@@ -81,6 +83,7 @@ But how do you feel if someone critizes the unoptimized way you handle mouse eve
 Micro hacks, we said: Code. Enjoy. **Done**. Live in peace.
 
 .. figure:: /images/microhacks-theblob.jpg
+    :alt: The Blob movie poster
     :align: center
     :width: 70%
 

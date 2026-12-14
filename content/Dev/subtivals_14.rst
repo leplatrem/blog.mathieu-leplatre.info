@@ -18,6 +18,7 @@ can be used in many contexts, from primary school performances to short-movie
 festivals, through cinematheques and movie transcribers...
 
 .. image:: /images/subtivals-arabic.png
+   :alt: Arabic subtitles in white on black
    :align: center
 
 Subtivals, a surtitling / captioning / subtitling program
@@ -42,6 +43,7 @@ with a very good cooperation between automatic and manual modes.
 
 
 .. image:: /images/subtivals-1.4dev-crop-win32.png
+   :alt: Subtivals on Windows, with French subtitles projected above the subtitle list
    :align: center
 
 
@@ -67,6 +69,7 @@ From now, if you have a video mixer, with chroma-key support, then a separate
 projector is not necessary for inlaying subtitles !
 
 .. image:: /images/subtivals-chromakey.png
+   :alt: Subtitle « Non à la violence ! » on a green chroma-key background, with color settings
    :align: center
 
 

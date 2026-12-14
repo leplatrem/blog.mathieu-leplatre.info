@@ -205,6 +205,7 @@ The helper downloads the definition JSON, renders fields within an HTML form wit
 compute average values by category in order to plot some naive chart using `Chart.js <http://chartjs.org>`_.
 
 .. image:: /images/backbone-daybed-preview.png
+    :alt: Generated form to create quotes, next to the list of existing records
     :width: 700
 
 You can also have a look at the very few lines of the backbone-daybed demo, it's dead easy !

@@ -13,6 +13,7 @@ We will take avandtage of topologies to clean-up a real topological road network
 
 
 .. image:: /images/toulouse-voirie.png
+   :alt: Toulouse road network drawn as red lines
    :align: center
 
 
@@ -30,10 +31,13 @@ In this example dataset, `JOSM  validator <http://wiki.openstreetmap.org/wiki/JO
 
 
 .. image:: /images/toulouse-voirie-error.png
+   :alt: Topology error: two road segments failing to meet, with a 2 cm gap
 
 .. image:: /images/toulouse-voirie-error2.png
+   :alt: Topology error: a segment overshooting a junction by 30 cm
 
 .. image:: /images/toulouse-voirie-error3.png
+   :alt: Topology error: two nearly overlapping segments 8 cm apart
 
 **Let's clean this up !**
 
@@ -98,6 +102,7 @@ From now on, we have a topology, whose imperfections were corrected. It smoothly
 all *dirty* junctions, whose defects were at most 1.0 meter wide.
 
 .. image:: /images/toulouse-voirie-clean.png
+   :alt: Cleaned road junction in green, all segments meeting at a single node
 
 
 You may enconter insertion problems : the tool fails [#]_ and aborts the whole transaction. 
@@ -130,6 +135,7 @@ In order to visualize your topology vertices in QGIS, browse your database table
 and add the following layers: ``roads_topo.edge_data`` and  ``roads_topo.node``.
 
 .. image:: /images/toulouse-voirie-topology.png
+   :alt: Topology edges and nodes of the road network displayed in QGIS
 
 You can also export the resulting geometries into a new table :
 
@@ -170,6 +176,7 @@ Yes ahem, we weren't able to repair *every* topological error of this dataset us
 Some inconsistencies, like the following one, are like 6 meters wide ! They are, by the way, perfectly described in OpenStreetMap :
 
 .. image:: /images/toulouse-voirie-error4.png
+   :alt: Remaining topology error: disconnected road segments, compared with the OpenStreetMap background
 
 
 We could also play with simplifications using `Sandro Santilli <http://strk.keybit.net/blog/2012/04/13/simplifying-a-map-layer-using-postgis-topology/>`_'s ``SimplifyEdgeGeom`` [#]_ function, it will collapse edges with a higher tolerance ...

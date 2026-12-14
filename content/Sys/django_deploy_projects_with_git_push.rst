@@ -169,6 +169,7 @@ Your site is up-to-date ! Depending of course of caching policies, but it runs t
 Obviously, it is very likely that you will want to push specific branches, but that, you already know!
 
 .. image:: /images/cat_pope.jpg
+   :alt: Meme: white cat wearing a pope mitre, captioned « Bless this post »
 
 
 .. [#] https://docs.djangoproject.com/en/dev/intro/reusable-apps/#packaging-your-app

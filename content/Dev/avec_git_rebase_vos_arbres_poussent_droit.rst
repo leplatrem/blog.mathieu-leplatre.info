@@ -15,6 +15,7 @@ Les ``merge``, c'est bien pour les branches, mais pour le tronc, c'est pénible 
 ça zig-zag sévère !
 
 .. image:: /images/git-merge-mess.png
+   :alt: Historique git emmêlé, plein de commits de merge qui zigzaguent entre les branches
    :align: center
 
 
@@ -52,6 +53,7 @@ Et ensuite, au cas-où, pour le désactiver ponctuellement, utiliser ``git pull 
 Maintenant, le tronc, il est tout propre !
 
 .. image:: /images/git-merge-clean.png
+   :alt: Historique git linéaire, sans commits de merge
    :align: center
 
 

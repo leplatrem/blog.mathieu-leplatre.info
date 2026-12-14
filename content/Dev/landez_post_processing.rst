@@ -18,6 +18,7 @@ Grayscale conversion
 Not the funniest one of course, but quite handy to highlight map content !
 
 .. image:: /images/landez-grayscale.jpg
+   :alt: Map tiles rendered in grayscale
 
 
 .. code-block :: python
@@ -37,7 +38,9 @@ Therefore, adding a filter replacing white by transparent will nicely blend your
 top layer without lightening the global result :
 
 .. image:: /images/landez-overlay.jpg
+   :alt: Colored layer overlaid on the grayscale map tiles
 .. image:: /images/landez-blend.jpg
+   :alt: Colored layer blended into the map tiles, with white made transparent
 
 .. code-block :: python
 

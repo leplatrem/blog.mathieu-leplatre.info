@@ -160,3 +160,4 @@ On construit une chaîne avec les fameuses `{{}}` et on fournit un objet pour su
 Et voilà !
 
 .. image:: /images/leaflet-velo.png
+   :alt: Carte Leaflet de stations de vélos, avec une popup indiquant les vélos et places disponibles

@@ -13,5 +13,6 @@ I was about to write a script to implement exactly what already exists natively 
 
 
 .. image :: /images/grep-lines.png
+   :alt: grep output showing the matching line with context lines before and after
 
 

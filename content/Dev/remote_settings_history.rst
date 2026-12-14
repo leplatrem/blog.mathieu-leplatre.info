@@ -29,6 +29,7 @@ The team had accumulated a lot of experience with Web APIs, and one thing was ce
 We gathered a lot of good practices and a handful tooling in one library: `Cliquet <https://cliquet.readthedocs.io/en/latest/>`_. We hated the word «framework», but at least we wanted a standard way of building services (cf. `introduction blog post <https://mozilla-services.github.io/servicedenuages.fr/en/why-cliquet>`_ or `talk at PyBCN <https://mozilla-services.github.io/cliquet/talks/2015.07.pybcn/>`_).
 
 .. image:: images/remote-settings-history-cliquet.png
+   :alt: Cliquet logo, a ratchet, with its definition: a mechanical device that allows motion in only one direction
 
 *Cliquet* had the notion of pluggable storage backends. And, because we had this vision of reusable services, we built a proof-of-concept where a service built with *Cliquet* would be storing its data in another service built with *Cliquet* 🤯 [#]_.
 
@@ -67,6 +68,7 @@ At the end of that period, most members of the original team had left, disillusi
 
 
 .. figure:: images/remote-settings-history-3-contributors.png
+	:alt: GitHub contributors graph between August 2018 and October 2020, showing only three contributors
 
 	Fortunately we had dependabot enabled on our repos so we don't look too lonely.
 
@@ -86,10 +88,12 @@ New collections of records had to be self-service, because we were not going to 
 We had all the pieces in place to achieve that, it was mostly about improving developer experience. We refactored a number of things, added OAuth support, and Ethan integrated our clients and server with the `broadcast service <https://github.com/mozilla-services/megaphone>`_ for push notifications. We morphed the existing client integrations into a high level generic API, available for any component in Firefox. And on the server side, the original Kinto Admin had everything in its DNA to become the *Remote Settings Admin UI*.
 
 .. image:: images/remote-settings-history-kinto-admin.png
+   :alt: Kinto Admin interface showing records of a collection with the review workflow
 
 In December 2018, I presented *Remote Settings* in front of hundreds of Firefox developers! This felt energizing and great! On the other hand, I knew I was reaping the rewards of our team mates who had left.
 
 .. image:: images/remote-settings-history-sf-evergreen.png
+   :alt: Title slide: Remote Settings, Keeping Firefox Evergreen
 
 We merged with the *SHIELD* team and were now part of the *Product Delivery* team. Now responsible of making off-train changes reliable and safe (ie. updates without reinstall).
 

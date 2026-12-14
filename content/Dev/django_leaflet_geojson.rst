@@ -99,6 +99,7 @@ Now, our table is full of records (~ 12000) !
 If you open it with graphical tools like QGis, it's stuffed !
 
 .. image :: /images/weather-stations-qgis.png
+   :alt: Thousands of weather stations displayed as points in QGIS
    :align: center
    :width: 100%
 
@@ -180,6 +181,7 @@ We load this data in Ajax, and add it as map layer, in the initialization functi
 The map shows up, and get filled with weather stations !
 
 .. image :: /images/weather-stations-leaflet.png
+   :alt: Leaflet map filled with weather station markers
    :align: center
    :width: 100%
 

@@ -90,6 +90,7 @@ Use leading ``@`` to remove command from output, thanks `Ryan Peck <https://gith
 Also disable pull request builds in Travis to prevent the blog being updated by a pull request (thanks `Andrew Aitken <https://github.com/leplatrem/blog.mathieu-leplatre.info/pull/2>`_ !).
 
 .. image:: /images/travis-pull-request.png
+   :alt: Travis settings with « Build pull requests » switched off
 
 
 Custom domain

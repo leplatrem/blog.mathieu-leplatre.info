@@ -19,6 +19,7 @@ That's why most of Subtivals users are international film festivals, cultural ce
 film libraries.
 
 .. image :: /images/subtivals-remote-cinema.png
+    :alt: Drawing of a cinema screen with subtitles projected by a second projector driven by a laptop
     :align: center
     :width: 500
 
@@ -28,6 +29,7 @@ operas, conference talks, live shows... Surprisingly there was no tool for that,
 and most people were using Poweroint slides before discovering Subtivals.
 
 .. image :: /images/subtivals-remote-opera.png
+    :alt: Drawing of a singer and a pianist on stage, with subtitles projected above
     :align: center
     :width: 500
 
@@ -42,6 +44,7 @@ When the scene is very large or the atmosphere very bright, such as open air eve
 it can be hard to obtain sharp subtitles on a screen, even with a powerful longthrow projector.
 
 .. image :: /images/subtivals-remote-stadium.png
+    :alt: Drawing of a crowded stadium with a projector
     :align: center
     :width: 300
 
@@ -50,6 +53,7 @@ with a very big text size for the spectators seated in the last rows. And
 those in the front raws won't read easily either.
 
 .. image :: /images/subtivals-remote-theater.png
+    :alt: Drawing of a large theater audience seen from the back rows
     :align: center
     :width: 300
 
@@ -66,12 +70,14 @@ We can imagine:
   one big projected image;
 
 .. image :: /images/subtivals-remote-backseat.png
+    :alt: Drawing of spectators with subtitle screens on the seats in front of them
     :align: center
     :width: 300
 
 * Showing subtitles on the spectator mobile or tablet;
 
 .. image :: /images/subtivals-remote-tablet.png
+    :alt: Drawing of hands holding a tablet that shows a subtitle
     :align: center
     :width: 300
 
@@ -79,6 +85,7 @@ We can imagine:
   some operas;
 
 .. image :: /images/subtivals-remote-backseat.jpg
+    :alt: Subtitle screens on the backs of seats in an opera house
     :align: center
     :width: 300
 
@@ -125,6 +132,7 @@ Strategy #1: Global
 We deploy a central server that is used by default in the application.
 
 .. image :: /images/subtivals-remote-server.png
+    :alt: Diagram: local laptops push subtitles through the live.subtivals.org server to the audience devices
     :align: center
     :width: 500
 
@@ -155,6 +163,7 @@ A variant of the first one, a server is deployed locally. A local wifi can
 be setup in case Internet is not available.
 
 .. image :: /images/subtivals-remote-localserver.png
+    :alt: Diagram: a laptop sends subtitles to a local server, which serves the audience over local wifi
     :align: center
     :width: 500
 
@@ -181,6 +190,7 @@ We get rid of the local Web server, and the Subtivals software itself acts as
 a server, pushing subtitles itself to the audience.
 
 .. image :: /images/subtivals-remote-localwifi.png
+    :alt: Diagram: the laptop serves subtitles directly to the audience devices over local wifi
     :align: center
     :width: 500
 

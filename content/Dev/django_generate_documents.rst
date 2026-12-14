@@ -22,6 +22,7 @@ One the great advantage is that you edit your templates in LibreOffice, `WYSIWYG
 
 
 .. image :: /images/appypod-template.png
+   :alt: LibreOffice Writer document template with placeholders for object fields
    :align: center
    :width: 70%
 
@@ -63,6 +64,7 @@ Using classic functions-based views :
 
 
 .. image :: /images/appypod-rendered.png
+   :alt: Rendered PDF document of a hiking trek, with text and a photo
    :align: center
    :width: 70%
 

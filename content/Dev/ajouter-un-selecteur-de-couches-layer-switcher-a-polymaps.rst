@@ -116,6 +116,7 @@ tout simple (``div``, ``input``, ``label``), facile à styler en CSS,
 contrairement au `gros pavé généré par le *LayerSwitcher* d'OpenLayers <http://pastebin.com/LQPBv6tZ>`_.
 
 .. image:: /images/polymaps-switcher.png
+   :alt: Carte de Toulouse avec un sélecteur de couches « Fond de carte » proposant layer1 et layer2
 
 
 Pour accéder au code complet et l'améliorer : "`Fork me on GitHub <https://github.com/makinacorpus/polymaps-extensions>`_" ! 

@@ -14,6 +14,7 @@ reach 100%.
 Let me be difficult to please here...
 
 .. image:: /images/tests-specs-nitpick.jpg
+    :alt: Meme: man laughing with the caption « Oh boy, here we go again »
     :align: center
 
 You can reach clean code heaven with one final little step: **transform the tests
@@ -122,6 +123,7 @@ from the nice API and the very rich feature set, its default test reporter is
 great, tt is colourful and structurally invites you to write tests as specs.
 
 .. image:: /images/tests-specs-mocha.png
+    :alt: Mocha test report listing nested specs with green check marks
     :align: center
 
 In our project, we were using `nose <http://nose.readthedocs.org>`_, so I
@@ -139,6 +141,7 @@ You can install and use it this way:
 It will produce the following output:
 
 .. image:: /images/tests-specs-nose-reporter.png
+    :alt: Nose test report formatted as specs, ending with « Ran 5 tests »
     :align: center
 
 

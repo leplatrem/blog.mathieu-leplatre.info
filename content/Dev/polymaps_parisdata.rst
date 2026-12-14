@@ -140,6 +140,7 @@ De même nous mettons leur "Emplacement" en tooltip (``svg:title``, Firefox 4, C
 
 
 .. image:: /images/parisdata-polymaps.jpg
+   :alt: Carte de Paris avec des points verts et rouges et une info-bulle « 52 Boulevard Raspail »
 
 `Accéder à la page de démonstration <http://www.makina-corpus.org/demos/mle/parisdata-polymaps/>`_
 

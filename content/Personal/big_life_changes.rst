@@ -96,6 +96,7 @@ This part is a tentative to answer most questions I received so far :)
 
 
 .. image:: /images/firefox-wear-pride.jpg
+   :alt: Mozilla t-shirt label: « Care instructions: Wear with pride »
 
 
 What was the recruiting process ?
@@ -167,6 +168,7 @@ were the ones I used most extensively at the University. From that date, I
 installed hundreds of Firefox, in many places of the world :)
 
 .. image:: /images/firefox-qatar-2006.jpg
+   :alt: Me in a Firefox t-shirt with colleagues in traditional Qatari clothing around a computer, in 2006
 
 I remember that I started to use Chromium to get the web version of Tweetdeck, in 2011.
 A few months later I was working on a JavaScript project with offline capabilities,

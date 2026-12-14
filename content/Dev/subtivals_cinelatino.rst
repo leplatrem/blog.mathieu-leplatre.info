@@ -10,6 +10,7 @@ opens its doors today ! And I've just delivered the source package of version Su
 to the building robots of Launchpad !
 
 .. image:: /images/symbol-deafness.png
+   :alt: Deafness symbol: a crossed-out ear
    :align: left
 
 During the festival, Subtivals will not simply be used for captioning, it will be the
@@ -27,6 +28,7 @@ In addition to the `Windows demo version <http://mathieu-leplatre.info/media/sub
 packaged a `Mac OS X automatic installer <http://mathieu-leplatre.info/media/subtivals/subtivals-setup-1.4.0-demo.dmg>`_.
 
 .. image:: /images/subtivals-1.4-macos.png
+   :alt: Subtivals running on Mac OS X
    :align: center
 
 

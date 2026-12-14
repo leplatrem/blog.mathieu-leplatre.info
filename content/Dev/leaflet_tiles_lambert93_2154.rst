@@ -84,6 +84,7 @@ Assemble in Leaflet :
 
 
 .. image:: /images/leaflet-l93.png
+   :alt: Leaflet map showing IGN tiles in Lambert 93 projection around Le Puy-en-Velay
    :align: center
 
 `kokoni <https://github.com/kartena/Proj4Leaflet/issues/8>`_ suggests to use
@@ -103,6 +104,7 @@ an overlay layer to debug tile numbering :
 
 
 .. image:: /images/leaflet-tiles-overlay.png
+   :alt: Leaflet canvas tile grid in Lambert 93 with a dense network of blue lines
    :align: center
 
 

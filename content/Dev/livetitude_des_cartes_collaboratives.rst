@@ -47,6 +47,7 @@ Les marqueurs peuvent contenir du texte ou de l'HTML, et aucune donnée de local
 
 
 .. image:: /images/livetitude-poc.png
+   :alt: Prototype de Livetitude : carte d'Europe avec des marqueurs colorés partagés par les visiteurs
 
 
 Comment publier vos données existantes ?

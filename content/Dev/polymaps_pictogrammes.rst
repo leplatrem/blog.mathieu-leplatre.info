@@ -48,6 +48,7 @@ Nous utilisons ici la variable ``n$``, qui provient du miniscript ``nns.js`` liv
 
 
 .. image:: /images/polymaps-pictogrammes.jpg
+   :alt: Carte de Paris parsemée de pictogrammes de recyclage verts et de panneaux d'avertissement rouges
 
 *© City of Paris, ODBL, CloudMade, OpenStreetMap contributors, CCBYSA* 
 

@@ -22,6 +22,7 @@ The user can not throw his mouse to the top-left corner to reach the close butto
 since the edges are not clickable.
 
 .. image:: /images/unity-deadzone.png
+   :alt: Unity window title bar with the clickable dead zone highlighted in the top-left corner
 
 `A bug was registered on Launchpad <https://bugs.launchpad.net/ubuntu/+source/unity/+bug/874980>`_ a couple of minutes before I wrote this
 post. 
@@ -31,6 +32,7 @@ Menus not always shown
 ======================
 
 .. image:: /images/unity-menu-hidden.gif
+   :alt: Unity file manager whose menu bar only appears on hover
 
 The problem is `being discussed on Launchpad <https://bugs.launchpad.net/ubuntu/+source/unity/+bug/701294>`_.
 

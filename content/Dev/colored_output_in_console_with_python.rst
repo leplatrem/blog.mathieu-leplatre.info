@@ -53,3 +53,4 @@ A simple demo:
     print("in red")
 
 .. image:: /images/ansi-color.png
+   :alt: Terminal output with debug in green, warning in yellow and error in red

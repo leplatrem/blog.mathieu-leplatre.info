@@ -34,6 +34,7 @@ Tiles into 100 pixels squares and **converts to SQL**:
     psql -d yourdb < output.sql
 
 .. image:: /images/postgis_dem_qgis.jpg
+   :alt: Digital elevation model rendered in grayscale in QGIS
    :align: center
 
 ================
@@ -52,6 +53,7 @@ We obtain one elevation value per point on your line.
 **Cons**: You potentially loose a lot of 3D information (think of "hops")
 
 .. image:: /images/postgis_dem_native.png
+   :alt: 3D view of a line draped on the terrain using only its original points
    :align: center
 
 .. code-block :: sql
@@ -87,6 +89,7 @@ We obtain one elevation value per cell of your raster.
 **Cons**: You may increase tremendously the resolution of geometries
 
 .. image:: /images/postgis_dem_full.png
+   :alt: 3D view of a line draped on the terrain with a point for every DEM cell
    :align: center
 
 .. code-block :: sql
@@ -119,6 +122,7 @@ We obtain one elevation value per step of X units (meters).
 **Cons**: Sometimes hard to find a good balance depending on geometries extents
 
 .. image:: /images/postgis_dem_sampled.png
+   :alt: 3D view of a line draped on the terrain with regularly sampled points
    :align: center
 
 

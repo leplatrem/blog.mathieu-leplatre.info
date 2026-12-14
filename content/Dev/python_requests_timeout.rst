@@ -186,6 +186,7 @@ And setup the toxics in your tests setup:
 
 
 .. figure:: /images/quiet-monkey.gif
+   :alt: A monkey calmly getting its fur combed
    :align: center
 
 See also:

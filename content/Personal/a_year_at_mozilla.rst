@@ -32,6 +32,7 @@ for pushing the bicycles forward, it is still a very noisy and contaminated
 environment. Car drivers are still in velvet.
 
 .. image:: images/barcelona-giants.jpg
+   :alt: Giant traditional figures parading in a Barcelona street
 
 
 Working remotely
@@ -41,6 +42,7 @@ Leaving the collocial office of Makina Corpus in Toulouse and working as
 a full remotee was definitely the most impacting life change.
 
 .. image:: images/twitter-quote-remote.png
+   :alt: Tweet by Moishe Lettvin: « Pretty sure the hard parts of remote work aren't distraction and productivity, they're loneliness and overwork. »
 
 From previous experencies as a freelancer, I was aware of my inabilty to
 keep a discipline when working from home.
@@ -66,6 +68,7 @@ gatherings of the whole company twice a year. Those are super fun and extremely
 productive!
 
 .. image:: images/orlando-all-hands.jpg
+   :alt: Aerial group photo of hundreds of Mozilla employees at the Orlando all-hands
 
 
 Maintaining former projects
@@ -132,6 +135,7 @@ and disappointment obviously. This leads to very strong criticism and attacks, w
 sometimes seem rather unfair. When you look at the overall landscape, who is the enemy?
 
 .. image:: images/twitter-quote-reaction.png
+   :alt: Tweet by Mark Mayo reacting to private browsing being called « an act of war », with a Mr. Bean GIF
 
 Now that I am within the organization I understand what is at stake. Especially
 when considering the difference of size with the competitors (~100x). It does not
@@ -158,6 +162,7 @@ who joined the team recently!
 By the way, check out `our blog <http://www.servicedenuages.fr/>`_, in French and English.
 
 .. image:: images/london-team-selfie.jpg
+   :alt: Selfie of the team in a London street
 
 
 Organization
@@ -180,6 +185,7 @@ We don't do much of agile ceremonials. Maybe because we work remotely. Also mayb
 we haven't designated anyone as a proper product owner.
 
 .. image:: images/douarnenez-meeting.jpg
+   :alt: Team meeting outdoors in Douarnenez, around a paper board
 
 
 Our first project
@@ -208,6 +214,7 @@ Unfortunately, the readinglist project was shutdown at the last moment. That was
 and we had quite a hard time recovering from this disappointment.
 
 .. image:: images/big-chair.jpg
+   :alt: Me sitting in a giant wooden chair, wearing a bike helmet
 
 
 Booting Kinto
@@ -239,6 +246,7 @@ As a side project I could spend some time on an offline-first Web app, `Routina 
 for which we did `a Kinto+React boilerplate <https://github.com/Kinto/kinto-react-boilerplate/>`_.
 
 .. image:: images/orlando-kinto-meeting.jpg
+   :alt: Room full of people with laptops around round tables during a meeting in Orlando
 
 We saw an opportunity to spread Kinto within the organization with the `Go Faster initiative
 <http://www.servicedenuages.fr/en/summer-perspectives>`_, which consists in shipping
@@ -258,6 +266,7 @@ Facebook has Parse, now Mozilla has Kinto»*: how do we reply that we are only a
 folks hacking cool stuff and that top-management is probably not even aware of it?
 
 .. image:: images/london-laptop-pocmo.jpg
+   :alt: Laptop covered with Mozilla stickers next to a soda can
 
 Coming next
 -----------
@@ -299,6 +308,7 @@ coming months, and could benefit from having a synchronized remote storage!
 
 
 .. image:: images/internet-for-good.jpg
+    :alt: Airport billboard reading « Building the Internet for good »
     :width: 100%
 
 

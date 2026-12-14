@@ -14,6 +14,7 @@ This article gathers some notes and snippets I wish I had up my sleeve before st
 If you see something that bugs you, please use the comments!
 
 .. image:: /images/async_juggling.jpg
+    :alt: Lego minifigure juggling Lego bricks
     :align: center
 
 About the concepts

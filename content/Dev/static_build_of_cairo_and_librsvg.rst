@@ -5,6 +5,7 @@ Static build of Cairo and librsvg
 :tags: cairo, svg, C
 
 .. image:: /images/unicode.png
+   :alt: Text rendered in several scripts: Latin, Arabic, Greek, Devanagari and Chinese
 
 
 Why ?

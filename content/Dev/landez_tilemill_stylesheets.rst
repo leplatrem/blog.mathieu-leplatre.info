@@ -18,6 +18,7 @@ Use Tilemill to design your map, and export the `Mapnik <http://mapnik.org>`_ XM
 
 
 .. image:: /images/tilemill-export-stylesheet.png
+   :alt: TileMill editor with a CartoCSS stylesheet and the Export menu open on Mapnik XML
 
 
 Then simply use *landez* with ``stylefile`` argument :

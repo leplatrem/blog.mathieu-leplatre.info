@@ -5,6 +5,7 @@ Announcing Subtivals, realtime subtitles for film festivals
 :date: 2012-03-17
 
 .. image:: /images/subtivals-logo.png
+   :alt: Logo de Subtivals
 
 That's how it started...
 ========================
@@ -19,6 +20,7 @@ His activity consists in superimposing subtitles or projecting them on a
 separate display below the screen.
 
 .. image:: /images/subtivals-superimposed.png
+   :alt: Diagram of a movie projector showing the film while a second projector superimposes the Subtivals subtitles
    :align: center
 
 In this way, subtitling dissociates from the movie reel, unlike DVDs for example. 
@@ -30,6 +32,7 @@ Since there was no suitable Open Source tools to fulfill these precise needs,
 a Free Software with simplicity and usuability for the technical operator in mind.
 
 .. image:: /images/subtivals-screenshot.png
+   :alt: Subtivals main window listing timed subtitles, with the current line projected above
    :align: center
 
 

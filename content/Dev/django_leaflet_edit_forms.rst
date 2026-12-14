@@ -13,6 +13,7 @@ It relies on `Leaflet.draw <https://github.com/Leaflet/Leaflet.draw>`_ for user 
 
 
 .. image :: /images/leaflet-form-widget.png
+   :alt: Django admin form with a Leaflet map widget to draw a region polygon
 
 
 :note:

@@ -23,6 +23,7 @@ skeleton to handle dependencies and inclusion of base components.
 Here is what you immediately get once compiled :
 
 .. image:: /images/merkopolo-preview.png
+   :alt: Merkopolo desktop application showing a map of Toulouse
 
 Now you can start coding serious stuff on top, with the Merkaartor components stack : 
 

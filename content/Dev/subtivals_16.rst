@@ -39,6 +39,7 @@ and use this great opensource alternative easily ;)
 
 
 .. image:: /images/subtivals-1.6-shorcuteditor.png
+   :alt: Subtivals keyboard shortcuts editor
    :align: center
 
 
