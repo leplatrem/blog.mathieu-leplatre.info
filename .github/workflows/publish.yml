@@ -5,33 +5,17 @@ on:
 
 name: Publish
 jobs:
-  chore:
+  publish:
     name: Publish
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v2
-
-      - name: Print environment
-        run: |
-          python3 -m venv .venv
-          .venv/bin/pip install --upgrade pip
-          .venv/bin/python --version
-          .venv/bin/pip --version
+      - uses: astral-sh/setup-uv@v6
 
       - name: Install dependencies
-        run: |
-          .venv/bin/pip install pelican
-          .venv/bin/pip install ghp-import
-
-      - name: Build HTML
-        run: |
-          source .venv/bin/activate
-          make publish
+        run: uv sync --locked
 
       - name: Push to Github Pages
-        run: |
-          source .venv/bin/activate
-          make github 2> /dev/null
+        run: make github 2> /dev/null
